@@ -7,7 +7,7 @@ if (getenv('DATABASE_URL')) {
     $user = getenv('DB_USER');
     $pass = getenv('DB_PASSWORD');
     $dbname = getenv('DB_NAME');
-    $port = getenv('DB_PORT');
+    $port = getenv('DB_PORT') ? getenv('DB_PORT') : '3306'; // Default MySQL port
 } else {
     // Your local XAMPP Configuration
     $host = 'localhost';
