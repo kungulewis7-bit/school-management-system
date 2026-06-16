@@ -1,4 +1,27 @@
 <?php
+// Check if running on Render by looking for an environment variable
+if (getenv('DATABASE_URL')) {
+    // Online Render Configuration
+    // If you are using a MySQL service on Aiven/Railway, parse its URL components here
+    $host = getenv('DB_HOST');
+    $user = getenv('DB_USER');
+    $pass = getenv('DB_PASSWORD');
+    $dbname = getenv('DB_NAME');
+    $port = getenv('DB_PORT');
+} else {
+    // Your local XAMPP Configuration
+    $host = 'localhost';
+    $user = 'root';
+    $pass = '';
+    $dbname = 'school_system'; // or whatever your local DB is named
+    $port = '3306';
+}
+
+$conn = new mysqli($host, $user, $pass, $dbname, $port);
+
+if ($conn->connect_error) {
+    die("Core Error: Unable to establish a secure database connection. Please try again later.");
+}
 
 
 // Database configuration parameters
